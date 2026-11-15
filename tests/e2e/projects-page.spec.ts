@@ -437,6 +437,25 @@ test.describe('Project 詳細', () => {
     await expect(page.locator('.p-project__identity--sp')).toContainText('Project')
   })
 
+  test('SP: タイトルは画面の高さに関わらず、一覧の 1 件目のタイトルと同じ高さから始まる', async ({
+    page,
+  }) => {
+    test.skip(isPcViewport(page), 'SP のみの仕様')
+    const width = page.viewportSize()?.width ?? 0
+    const titleTop = async (selector: string): Promise<number> =>
+      (await page.locator(selector).first().boundingBox())?.y ?? 0
+    // 以前は 100svh から逆算していたため、画面の高さでずれていた。低い画面〜高い画面で確かめる
+    const viewportHeights = [600, 670, 852, 932] as const
+
+    for (const height of viewportHeights) {
+      await page.setViewportSize({ width, height })
+      await page.goto('/projects/')
+      const listTop = await titleTop('.p-projects__title')
+      await openFirstProject(page)
+      expect(Math.abs((await titleTop('.p-project__title')) - listTop)).toBeLessThanOrEqual(1)
+    }
+  })
+
   test('フッターは画面下端に固定され、スクロールしても表示され続ける', async ({ page }) => {
     await openFirstProject(page)
     const footer = page.locator('.js-site-footer')

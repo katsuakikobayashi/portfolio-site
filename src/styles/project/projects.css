@@ -16,13 +16,11 @@
   .p-projects {
     align-self: start;
     /*
-     * 上: ページヘッダーの下端から --spacing-projects-item-sp（カンプ）の位置に 1 件目を置く。
+     * 上: ページヘッダーの下端から --spacing-projects-item-sp（カンプ）の位置に 1 件目を置く
+     *     （Project 詳細のタイトルと同じ位置。--page-content-start-sp 参照）。
      * 下: 画面下端に固定したフッターが重なるため、その高さを含めてカンプの余白を取る
      */
-    padding-block: calc(
-        var(--page-block-start) + var(--font-size-header) + var(--spacing-projects-item-sp)
-      )
-      var(--spacing-projects-end);
+    padding-block: var(--page-content-start-sp) var(--spacing-projects-end);
   }
 
   /* ---------------------------------------------------------------

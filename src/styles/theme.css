@@ -123,6 +123,14 @@
     /* 低い画面でも本文がヘッダー / フッター行に重ならない最小の上下余白 */
     --page-block-safe: calc(var(--page-block-end) + var(--size-space-44));
     --page-block-end: var(--size-space-17-36);
+    /*
+     * SP 下層ページ（Projects 一覧・Project 詳細）のコンテンツの開始位置。
+     * ページヘッダーの下端から --spacing-projects-item-sp（カンプ）の位置。
+     * 一覧の 1 件目と詳細のタイトルの上端を揃えるため、両ページで共有する
+     */
+    --page-content-start-sp: calc(
+      var(--page-block-start) + var(--font-size-header) + var(--spacing-projects-item-sp)
+    );
     /* 写真に重ねるフッター全体の高さ（帯 + 1 行 + 下余白）。site-footer.css の構成と一致させること */
     --footer-overlay-block-size: calc(
       var(--spacing-footer-band) + max(var(--font-size-footer), var(--font-size-lang)) +

@@ -7,7 +7,7 @@
  *     概要エリア全体が画面の縦中央に来たところで sticky により固定される。
  *     概要の本文は、フッターの上端までの高さに収め、溢れた分はエリア内スクロールにする。
  * SP: ページヘッダー → タイトル・年 → 写真 → 本文 の縦積み。
- *     1 枚目の写真がファーストビューの下端（画面下に固定したフッターの直上）に収まるよう、タイトル位置を算出する。
+ *     タイトルは Projects 一覧の 1 件目と同じ高さから始める（画面の高さ・写真の比率に依存しない）。
  *
  * 写真の表示高さは「表示幅 × 縦横比」で求める。表示幅は main をコンテナにした cqi、
  * 縦横比は CMS の画像ごとに異なるため、テンプレートから --project-lead-ratio /
@@ -61,15 +61,13 @@
     align-items: baseline;
     column-gap: var(--spacing-inline-group);
     /*
-     * 1 枚目の写真の下端を「フッターの上端 - 写真間の余白」に揃える位置から逆算する。
-     * 画面が低い・写真が縦長の場合でもページヘッダーと重ならないよう、最小値を設ける。
+     * 一覧から詳細へ移動したときにタイトルの位置が跳ねないよう、Projects 一覧の 1 件目と同じ
+     * 開始位置（--page-content-start-sp）に固定する（デザイン指定）。
+     * 以前は 1 枚目の写真の下端を固定フッターの直上に合わせる位置を 100svh から逆算していたが、
+     * 画面の高さでタイトル位置が大きく変わる（393×852 で一覧より約 185px 下がる）ため廃止した。
+     * main（.p-project）は上余白を持たないため、ここでの margin がそのまま上端からの位置になる
      */
-    margin-block: max(
-        var(--page-block-start) + var(--font-size-header) + var(--spacing-xl),
-        100svh - var(--footer-overlay-block-size) - var(--spacing-media) -
-          var(--project-lead-block-size) - var(--spacing-title-media) - var(--font-size-label)
-      )
-      var(--spacing-title-media);
+    margin-block: var(--page-content-start-sp) var(--spacing-title-media);
   }
 
   .p-project__gallery {
